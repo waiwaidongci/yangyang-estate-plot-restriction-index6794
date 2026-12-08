@@ -20,3 +20,7 @@
 | 14 | `restore-plot-map` | `version`、`restored_from` |
 | 15 | `route-cemetery-access` | `outcome`、`match_ids` |
 | 16 | `review-observation` | `verdict`、`ordinal` |
+| 17 | `collect-closure-impact` | `route_count`、`version`、`stale` |
+| 18 | `collect-closure-impact`（同批重试） | 不新增记录、里程不变 |
+| 19 | `read-closure-impact-route` | 受阻/可通行/总长毫米、处置、分档 |
+| 20 | `list-closure-impact-batches` | 批次列表与游标 |

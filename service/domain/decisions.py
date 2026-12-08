@@ -21,8 +21,7 @@ def setup(db):
     ) WITHOUT ROWID''')
 
 
-def live_search(db, data, version=None):
-    prepared = semantics.query(data)
+def evaluate_live(db, prepared, version=None):
     current = journal.current(db) if version is None else version
     watermark = withdrawals.sequence(db)
     seen = postings.retrieve(db, current, semantics.terms(prepared))
@@ -34,6 +33,10 @@ def live_search(db, data, version=None):
         if reference['outcome'] != result['outcome'] or reference['match_ids'] != result['match_ids']:
             result['outcome'] = 'evidence_withheld'
     return {'version': current, 'incident_sequence': watermark, **result, 'withheld': held}
+
+
+def live_search(db, data, version=None):
+    return evaluate_live(db, semantics.query(data), version)
 
 
 def sign(result):

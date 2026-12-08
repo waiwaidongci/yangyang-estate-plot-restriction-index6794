@@ -124,3 +124,36 @@ Content-Type: application/json
     ]
   ]
 }
+
+###
+
+# 5. Expected HTTP 200; replay the same Idempotency-Key without creating another batch
+POST {{base}}/v1/actions/collect-closure-impact
+Content-Type: application/json
+Idempotency-Key: cedar-shift-mileage
+
+{
+  "batch": "cedar-shift-mileage",
+  "routes": [
+    {
+      "ref": "lane-crossing-bounds",
+      "plot": "cedar-9",
+      "route": [
+        [0, 10],
+        [25, 10]
+      ]
+    }
+  ]
+}
+
+###
+
+# 6. Expected HTTP 200 with obstructed/passable millimetres and attributions
+POST {{base}}/v1/actions/read-closure-impact-route
+Content-Type: application/json
+
+{
+  "batch": "cedar-shift-mileage",
+  "ref": "lane-crossing-bounds"
+}
+

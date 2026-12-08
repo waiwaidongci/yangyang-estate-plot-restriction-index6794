@@ -1,5 +1,5 @@
 """Wire publication, operator review and online evidence retrieval."""
-from . import decisions, journal, postings, semantics, withdrawals
+from . import decisions, impact, journal, postings, semantics, withdrawals
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     postings.setup(db)
     withdrawals.setup(db)
     decisions.setup(db)
+    impact.setup(db)
 
 
 def publish(db, data):
@@ -37,6 +38,10 @@ ACTIONS = {
     'observation-review-queue': decisions.review_queue,
     'preview-withdrawal-impact': withdrawals.impact,
     'explain-retrieval': postings.explain_retrieval,
+    'collect-closure-impact': impact.collect,
+    'read-closure-impact': impact.read_batch,
+    'read-closure-impact-route': impact.read_route,
+    'list-closure-impact-batches': impact.list_batches,
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = {'collect-closure-impact'}

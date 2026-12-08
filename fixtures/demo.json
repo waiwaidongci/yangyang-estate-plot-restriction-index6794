@@ -327,5 +327,88 @@
       "verdict": "confirmed",
       "ordinal": 1
     }
+  },
+  {
+    "action": "collect-closure-impact",
+    "data": {
+      "batch": "cedar-shift-mileage",
+      "routes": [
+        {
+          "ref": "lane-through-corridor",
+          "plot": "cedar-9",
+          "route": [
+            [5, 10],
+            [20, 10]
+          ]
+        },
+        {
+          "ref": "lane-crossing-bounds",
+          "plot": "cedar-9",
+          "route": [
+            [0, 10],
+            [25, 10]
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "batch": "cedar-shift-mileage",
+      "route_count": 2,
+      "version": 3,
+      "incident_sequence": 2,
+      "stale": false
+    }
+  },
+  {
+    "action": "collect-closure-impact",
+    "data": {
+      "batch": "cedar-shift-mileage",
+      "routes": [
+        {
+          "ref": "lane-through-corridor",
+          "plot": "cedar-9",
+          "route": [
+            [5, 10],
+            [20, 10]
+          ]
+        },
+        {
+          "ref": "lane-crossing-bounds",
+          "plot": "cedar-9",
+          "route": [
+            [0, 10],
+            [25, 10]
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "batch": "cedar-shift-mileage",
+      "route_count": 2,
+      "stale": false
+    }
+  },
+  {
+    "action": "read-closure-impact-route",
+    "data": {
+      "batch": "cedar-shift-mileage",
+      "ref": "lane-crossing-bounds"
+    },
+    "expect": {
+      "ref": "lane-crossing-bounds",
+      "total_mm": 25000,
+      "obstructed_mm": 24000,
+      "passable_mm": 1000,
+      "disposition": "reroute_required",
+      "patrol_tier": "tier_1",
+      "stale": false
+    }
+  },
+  {
+    "action": "list-closure-impact-batches",
+    "data": {},
+    "expect": {
+      "next_after": null
+    }
   }
 ]
